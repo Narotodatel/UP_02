@@ -8,6 +8,6 @@ namespace UP_02
 {
     internal class Core
     {
-        public static BicycleDriveDBEntities Context = new BicycleDriveDBEntities();
+        public static BicycleDrivingDBEntities Context = new BicycleDrivingDBEntities();
     }
 }

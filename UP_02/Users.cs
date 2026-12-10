@@ -19,8 +19,8 @@ namespace UP_02
             this.Orders = new HashSet<Orders>();
         }
     
-        public int UserId { get; set; }
-        public int RoleId { get; set; }
+        public int UserID { get; set; }
+        public int RoleID { get; set; }
         public string FullName { get; set; }
         public string Login { get; set; }
         public string Password { get; set; }

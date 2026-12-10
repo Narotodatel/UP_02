@@ -13,10 +13,10 @@ namespace UP_02
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class BicycleDriveDBEntities : DbContext
+    public partial class BicycleDrivingDBEntities : DbContext
     {
-        public BicycleDriveDBEntities()
-            : base("name=BicycleDriveDBEntities")
+        public BicycleDrivingDBEntities()
+            : base("name=BicycleDrivingDBEntities")
         {
         }
     
@@ -34,7 +34,6 @@ namespace UP_02
         public DbSet<Products> Products { get; set; }
         public DbSet<Roles> Roles { get; set; }
         public DbSet<Suppliers> Suppliers { get; set; }
-        public DbSet<sysdiagrams> sysdiagrams { get; set; }
         public DbSet<Units> Units { get; set; }
         public DbSet<Users> Users { get; set; }
     }

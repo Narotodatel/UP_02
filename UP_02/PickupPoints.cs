@@ -19,7 +19,7 @@ namespace UP_02
             this.Orders = new HashSet<Orders>();
         }
     
-        public int PickupPointId { get; set; }
+        public int PickupPointID { get; set; }
         public string Address { get; set; }
     
         public virtual ICollection<Orders> Orders { get; set; }
