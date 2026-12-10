@@ -1,0 +1,69 @@
+﻿<Window x:Class="UP_02.Windows.OrderEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:UP_02.Windows"
+        mc:Ignorable="d"
+        Title="Добавление / редактирование заказа"
+        Icon="/Resources/icon.ico"
+        Height="520" Width="520" ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen">
+    <Grid Background="#FFFFFF" Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0">
+            <TextBlock Text="Артикул (номер заказа) *:" FontWeight="Bold"/>
+            <TextBox x:Name="TxtOrderNumber" Margin="0,0,0,12"/>
+
+            <TextBlock Text="Статус заказа *:" FontWeight="Bold"/>
+            <ComboBox x:Name="CmbStatus" DisplayMemberPath="StatusName" 
+                      SelectedValuePath="StatusID" Height="32" Margin="0,0,0,12"/>
+
+            <TextBlock Text="Адрес пункта выдачи *:" FontWeight="Bold"/>
+            <ComboBox x:Name="CmbPickupPoint" DisplayMemberPath="Address" 
+                      SelectedValuePath="PickupPointID" Height="32" Margin="0,0,0,12"/>
+
+            <TextBlock Text="Клиент *:" FontWeight="Bold"/>
+            <ComboBox x:Name="CmbClient" DisplayMemberPath="FullName" 
+                      SelectedValuePath="UserID" Height="32" Margin="0,0,0,12"/>
+
+            <Grid Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="15"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Дата заказа *:" FontWeight="Bold"/>
+                    <DatePicker x:Name="DpOrderDate" Height="32" VerticalContentAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="Дата выдачи *:" FontWeight="Bold"/>
+                    <DatePicker x:Name="DpDeliveryDate" Height="32" VerticalContentAlignment="Center"/>
+                </StackPanel>
+            </Grid>
+
+            <TextBlock Text="Код для получения *:" FontWeight="Bold"/>
+            <TextBox x:Name="TxtPickupCode"/>
+        </StackPanel>
+
+        <!-- Нижняя панель кнопок -->
+        <Grid Grid.Row="1" Margin="0,15,0,0">
+            <Button x:Name="BtnDelete" Content="Удалить заказ" Background="#B22222" 
+                    HorizontalAlignment="Left" Click="BtnDelete_Click" Visibility="Collapsed"/>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="BtnSave" Content="Сохранить" FontWeight="Bold" 
+                        Click="BtnSave_Click" Margin="0,0,10,0"/>
+                <Button x:Name="BtnCancel" Content="Отмена" Background="#6A5ACD" 
+                        Click="BtnCancel_Click"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

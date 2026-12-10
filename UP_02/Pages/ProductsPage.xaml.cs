@@ -34,7 +34,6 @@ namespace UP_02.Pages
         {
             var user = MainWindow.CurrentUser;
 
-            // Гость (null) или Авторизированный клиент (RoleID == 3)
             if (user == null || user.RoleID == 3)
             {
                 FilterPanel.Visibility = Visibility.Collapsed;
@@ -59,7 +58,6 @@ namespace UP_02.Pages
             }
         }
 
-        // Обновление списка товаров с учетом поиска, фильтра и сортировки
         public void UpdateProductsList()
         {
             if (LvProducts == null) return;
@@ -176,8 +174,7 @@ namespace UP_02.Pages
 
         private void BtnOrders_Click(object sender, RoutedEventArgs e)
         {
-            // TODO: Переход на страницу заказов OrdersPage (Модуль 4)
-            // NavigationService.Navigate(new OrdersPage());
+            NavigationService.Navigate(new OrdersPage());
         }
 
         private void Page_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
